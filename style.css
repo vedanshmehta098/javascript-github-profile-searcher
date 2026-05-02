@@ -1,0 +1,186 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body{
+    height: 100%;
+    width: 100%;
+    background-color: rgb(42, 42, 42);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#heading{
+    text-align: center;
+    margin: 10px 0px 20px 0px;
+}
+
+#mainContainer{
+    min-height: 600px;
+    width: 580px;
+    background-color: rgba(115, 115, 115, 0.474);
+    border: 1px solid rgba(136, 136, 136, 0.61);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+#searchContainer{
+    height: 120px;
+    /* background-color: aqua; */
+    text-align: center;
+    align-content: center;
+}
+
+#searchInput{
+    height: 40px;
+    width: 80%;
+    display: block;
+    margin: 15px auto;
+    padding: 10px;
+    border-radius: 10px;
+    border: 0;
+    outline: 0;
+    font-size: 1.2rem;
+    
+}
+
+#searchBtn{
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+#searchBtn:hover{
+    background-color: rgba(255, 255, 255, 0.512);
+}
+#searchBtn:active{
+    background-color: rgba(255, 255, 255, 0.693);
+}
+
+
+/* result container */
+#resultContainer{
+    min-height: 360px;
+    background-color: rgba(222, 222, 222, 0.292);
+    padding: 20px;
+    margin: 20px 0px 0px 0px;
+    border: 1px solid rgba(136, 136, 136, 0.61);
+    border-radius: 10px;
+
+    display: flex;
+    gap: 5px;
+    position: relative;
+}
+
+#profileDiv{
+    height: auto;
+    width: 45%;
+    text-align: center;
+    padding: 5px;
+}
+#name{
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+#bio{
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.578);
+}
+
+#profilePic{
+    height: 220px;
+    width: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0px auto 8px auto;
+}
+#profilePic img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+
+#profileInfo{
+    height: auto;
+    width: 55%;
+    text-align: center;
+    align-content: center;
+    padding: 5px;
+}
+#infoDiv{
+    display: flex;
+    justify-content: space-evenly;
+    margin-bottom: 35px;
+    line-height: 30px;
+}
+
+#visitProfileBtn{
+    height: 35px;
+    width: 85%;
+    border-radius: 10px;
+    border: 0;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+#visitProfileBtn:hover{
+    background-color: rgba(255, 255, 255, 0.616);
+}
+#visitProfileBtn:active{
+    background-color: rgba(255, 255, 255, 0.766);
+    transform: scale(0.99);
+}
+
+#userName{
+    color: rgba(255, 255, 255, 0.73);
+    transform: translateY(-50px);
+    font-size: 0.8rem;
+}
+
+
+@media screen and (max-width: 500px) {
+#resultContainer{
+    flex-direction: column;
+    align-items: center;
+}
+
+#infoDiv{
+    gap: 20px;
+    transform: translate(-30px, 10px);
+}
+
+#profilePic{
+    transform: translateX(-35px);
+}
+
+#userName{
+    transform: translateY(0px);
+}
+}
+
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: fit-content;
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 30px;
+  clip-path: inset(0 3ch 0 0);
+  animation: l4 1s steps(4) infinite;
+
+  margin: auto;
+  align-content: center;
+}
+.loader:before {
+  content:"Loading..."
+}
+@keyframes l4 {to{clip-path: inset(0 -1ch 0 0)}}
